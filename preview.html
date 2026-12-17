@@ -672,6 +672,8 @@ html{scroll-padding-top:58px}
         const cs=getComputedStyle(g);if(cs.display!=='grid')return;
         const m=cs.gridTemplateColumns.split(' ').filter(t=>parseFloat(t)>0).length;
         if(m<2||n<=m)return;
+        let d=0;for(let c=m;c>=Math.max(2,Math.ceil(m/2));c--)if(n%c===0){d=c;break}
+        if(d){if(d!==m)plan.push([g,d,0,0]);return}
         const r=Math.ceil(n/m),a=Math.ceil(n/r),big=n-r*(a-1);
         if(big===r){if(a!==m)plan.push([g,a,0,0])}
         else if(a*(a-1)<=30)plan.push([g,a*(a-1),big*a,a])
